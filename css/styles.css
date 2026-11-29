@@ -1,0 +1,732 @@
+/* ============================================================
+   styles.css
+   reset → sky → layout → header → hero → sections → timeline
+   → starfield → modal → footer → responsive → reduced motion
+   ============================================================ */
+
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body, h1, h2, h3, h4, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ============================================================
+   THE SKY — PRD §6.2
+   html carries a background so body's gradient is not propagated
+   to the canvas; body's then paints the full document box and the
+   viewport simply travels across it. No JS.
+   ============================================================ */
+html { background: var(--night-950); }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--step-body);
+  line-height: 1.65;
+  color: var(--fg);
+  /* Darkens earlier than the first draft: night by the Experience
+     band, so the long mid-blue stretch that was hard to read is
+     gone. PRD §6.1 */
+  background: linear-gradient(
+    to bottom,
+    var(--sky-100)   0%,
+    var(--sky-300)   9%,
+    var(--sky-500)  20%,
+    var(--sky-700)  32%,
+    var(--night-900) 48%,
+    var(--night-950) 100%
+  );
+  background-attachment: scroll;
+  overflow-x: hidden;
+}
+body.is-locked { overflow: hidden; }
+
+/* ---------- layout ---------- */
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.wrap--narrow { max-width: 680px; }
+
+.band { position: relative; padding-block: var(--space-24); }
+.band--hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-16);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: var(--radius);
+  z-index: 100;
+}
+.skip-link:focus { left: var(--space-4); }
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   DOODLES — decorative only. PRD §3.3
+   ============================================================ */
+.doodle {
+  position: absolute;
+  color: var(--line);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  /* `translate` is its own property, so js/doodles.js can nudge a
+     flower sideways without fighting the sway animation or --flip */
+  translate: var(--nudge, 0) 0;
+}
+/* no clear spot at this viewport — sit this one out */
+.doodle.is-clashing { visibility: hidden; }
+.doodle--sun { color: var(--sun-deep); opacity: 0.8; }
+.doodle--blush { color: var(--blush); opacity: 0.95; }
+.doodle--cream { color: var(--cream); opacity: 0.6; }
+.doodle--flip { transform: scaleX(-1); }
+.doodle--sway { animation: sway 7s ease-in-out infinite; transform-origin: 50% 100%; }
+.doodle--sway2 { animation: sway 9s ease-in-out infinite reverse; transform-origin: 50% 100%; }
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+@media (max-width: 767px) {
+  .doodle { opacity: 0.35; }
+  .doodle--hide-sm { display: none; }
+}
+/* content sits above the doodles; the doodles themselves keep z-index 0 */
+.band > .wrap > *:not(.doodle) { position: relative; z-index: 1; }
+
+/* ---------- header ---------- */
+.site-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 50;
+  background: var(--header-bg, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transform: translateY(-100%);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.site-header.is-visible { transform: translateY(0); border-bottom-color: var(--rule); }
+.site-header__inner {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--space-3) var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.site-header__mark {
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.site-header__mark::after {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-inline-start: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.site-nav { display: flex; gap: var(--space-6); }
+.site-nav a {
+  text-decoration: none;
+  font-size: var(--step-meta);
+  color: var(--fg-soft);
+  transition: color var(--dur-fast) var(--ease);
+}
+/* not --accent: yellow on the light half of the sky fails contrast */
+.site-nav a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+/* ============================================================
+   HERO — PRD §5
+   ============================================================ */
+.wordmark {
+  font-family: var(--font-display);   /* Fredoka — rounded, matches the stars */
+  font-weight: 600;
+  font-size: var(--step-display);
+  line-height: 1.05;
+  letter-spacing: var(--track-display);
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  min-height: 1em;
+}
+.wordmark__chars { white-space: nowrap; }
+.wordmark .ch { display: inline-block; opacity: 0; }
+.wordmark .ch.is-in { opacity: 1; }
+
+/* bright yellow caret, outlined so it stays visible on baby blue */
+.caret {
+  display: inline-block;
+  width: 0.46em;
+  height: 0.8em;
+  margin-inline-start: -0.08em;
+  border-radius: 3px;
+  background: var(--sun);
+  box-shadow: 0 0 0 2.5px var(--ink);
+  animation: caret-blink 1060ms steps(1, end) infinite;
+}
+@keyframes caret-blink {
+  0%, 49.99% { opacity: 1; }
+  50%, 100%  { opacity: 0; }
+}
+
+.hero__sparkle {
+  position: absolute;
+  inset-block-start: -0.4em;
+  inset-inline-end: -1.6em;
+  width: 34px;
+  color: var(--sun);
+  animation: spin-slow 9s linear infinite;
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+.hero__role {
+  margin-top: var(--space-6);
+  font-size: var(--step-h3);
+  color: var(--fg-soft);
+}
+.hero__role b { font-weight: 700; color: var(--ink); }
+
+/* yellow highlighter behind a word */
+.mark {
+  background: linear-gradient(to bottom, transparent 58%, var(--sun) 58%, var(--sun) 94%, transparent 94%);
+  padding-inline: 2px;
+  border-radius: 3px;
+}
+
+.reveal { opacity: 0; transform: translateY(10px); }
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 460ms var(--ease), transform 460ms var(--ease);
+}
+
+.linkrow { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.linkbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  text-decoration: none;
+  font-size: var(--step-meta);
+  font-weight: 600;
+  color: var(--fg);
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  transition: background var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease-bounce);
+}
+.linkbtn:hover {
+  background: var(--sun);
+  border-color: var(--sun);
+  color: var(--ink);
+  transform: translateY(-2px) rotate(-1deg);
+}
+.linkrow--lg .linkbtn { padding: var(--space-4) var(--space-6); font-size: 1rem; }
+.icon { width: 1.05em; height: 1.05em; flex: none; }
+
+.scrollcue {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-16);
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--fg-muted);
+}
+.scrollcue svg { width: 12px; height: 20px; animation: cue 2.4s var(--ease) infinite; }
+@keyframes cue {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50%      { transform: translateY(5px); opacity: 1; }
+}
+
+/* ---------- sections ---------- */
+.section-h {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-h2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-8);
+  color: var(--fg);
+}
+/* chunky rounded yellow swash under every section heading */
+.section-h::after {
+  content: "";
+  position: absolute;
+  inset-inline: -4px;
+  inset-block-end: -6px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.9;
+  z-index: -1;
+}
+.section-lede {
+  margin-top: calc(var(--space-8) * -1 + var(--space-3));
+  margin-bottom: var(--space-12);
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  color: var(--fg-soft);
+}
+
+.about { display: grid; gap: var(--space-12); }
+.about__text { max-width: var(--measure); display: grid; gap: var(--space-4); color: var(--fg-soft); }
+.about__text strong { color: var(--fg); font-weight: 700; }
+
+.about__side { display: grid; gap: var(--space-6); align-content: start; }
+.edu {
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  background: color-mix(in oklab, var(--cream) 26%, transparent);
+}
+.edu--alt { background: color-mix(in oklab, var(--blush) 20%, transparent); }
+.edu__list--roles li { padding-inline-start: var(--space-6); }
+.edu__list--roles b { font-weight: 700; color: var(--fg); }
+.edu__list--roles li::before { background: var(--blush); }
+.edu--alt .edu__list--roles li::before { background: var(--accent); }
+.edu h3 { font-size: var(--step-h3); font-weight: 700; }
+.edu__meta { font-size: var(--step-meta); color: var(--fg-muted); margin-block: var(--space-1) var(--space-3); }
+.edu__list { display: grid; gap: var(--space-2); font-size: var(--step-meta); color: var(--fg-soft); }
+.edu__list li { position: relative; padding-inline-start: var(--space-6); }
+.edu__list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.45em;
+  width: 11px; height: 11px;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.skills { display: grid; gap: var(--space-8); }
+/* Yellow is the decoration here, never the text colour: the skills
+   band sits on light sky where yellow text would be unreadable. */
+.skills__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: var(--space-3);
+}
+.skills__label::before {
+  content: "";
+  flex: none;
+  width: 15px; height: 15px;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+/* Three hues, cycling. Each pill keeps its OWN hue on hover and when
+   pressed — a yellow pill goes yellow, a pink one pink, a blue one blue. */
+.pills { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pills li:nth-child(3n+1) .pill { --hue: var(--sun); }
+.pills li:nth-child(3n+2) .pill { --hue: var(--blush); }
+.pills li:nth-child(3n+3) .pill { --hue: var(--cornflower); }
+
+.pill {
+  padding: var(--space-2) var(--space-4);
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  font-size: var(--step-meta);
+  font-weight: 500;
+  color: var(--fg-soft);
+  background: color-mix(in oklab, var(--hue) 16%, transparent);
+  transition: transform var(--dur-fast) var(--ease-bounce),
+              background var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+.pill:hover {
+  background: color-mix(in oklab, var(--hue) 62%, transparent);
+  color: var(--ink);
+  transform: rotate(-2deg) scale(1.04);
+}
+.pill[aria-pressed="true"] {
+  background: var(--hue);
+  color: var(--ink);
+  border-color: var(--ink);
+  font-weight: 700;
+  transform: rotate(-2deg) scale(1.06);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.pill:active { transform: rotate(-2deg) scale(0.98); }
+
+.skills__status {
+  margin-top: var(--space-8);
+  min-height: 1.6em;
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  color: var(--fg-soft);
+}
+.skills__status a {
+  color: var(--fg);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* ============================================================
+   TIMELINE — PRD §9.1
+   ============================================================ */
+.timeline { position: relative; display: grid; gap: var(--space-12); }
+.timeline::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.8em 0.5em;
+  inset-inline-start: 10px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+.timeline__item { position: relative; padding-inline-start: var(--space-12); }
+.timeline__node {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.1em;
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+.timeline__role { font-size: var(--step-h3); font-weight: 700; color: var(--fg); }
+.timeline__org { font-weight: 600; color: var(--fg-soft); }
+.timeline__meta {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--fg-muted);
+  margin-block: var(--space-1) var(--space-3);
+}
+.timeline__bullets { display: grid; gap: var(--space-2); max-width: var(--measure); color: var(--fg-soft); }
+.timeline__bullets li { position: relative; padding-inline-start: var(--space-6); }
+.timeline__bullets li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.6em;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.timeline__stack { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.timeline__stack li {
+  font-size: 0.8rem;
+  padding: 2px var(--space-3);
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  color: var(--fg-muted);
+}
+.timeline__empty { color: var(--fg-muted); }
+
+/* ============================================================
+   STAR FIELD — PRD §7
+   ============================================================ */
+.starfield { position: relative; }
+.projectlist { display: grid; gap: var(--space-4); }
+.projectlist__empty { color: var(--fg-muted); }
+.starfield[data-mode="list"] .projectlist { grid-template-columns: 1fr; }
+
+.star {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 14px;          /* keeps the hit area >= 44px */
+  color: var(--sun);
+  text-align: center;
+  transition: transform 260ms var(--ease-bounce);
+}
+.star__glyph {
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 0 10px color-mix(in oklab, var(--sun) 50%, transparent));
+  animation: twinkle var(--blink-dur, 4.5s) ease-in-out infinite;
+  animation-delay: var(--blink-delay, 0s);
+}
+.star__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  max-width: 15ch;
+  color: var(--star);
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.78; transform: scale(0.97); }
+  50%      { opacity: 1;    transform: scale(1.03); }
+}
+.star:hover, .star:focus-visible { transform: scale(1.22) rotate(-4deg); }
+.star:hover .star__glyph, .star:focus-visible .star__glyph {
+  animation-play-state: paused;
+  opacity: 1;
+  transform: none;
+  filter: drop-shadow(0 0 18px color-mix(in oklab, var(--sun) 85%, transparent));
+}
+.star__ring {
+  position: absolute;
+  inset-block-start: 4px;
+  width: 64px; height: 64px;
+  border: 2px dashed color-mix(in oklab, var(--sun) 55%, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+  pointer-events: none;
+}
+.star:hover .star__ring, .star:focus-visible .star__ring { opacity: 1; }
+
+.starfield[data-mode="field"] { min-height: 108vh; }
+.starfield[data-mode="field"] .projectlist {
+  position: relative;
+  min-height: 108vh;
+  display: block;
+}
+.starfield[data-mode="field"] .projectlist > li {
+  position: absolute;
+  inset-block-start: var(--y);
+  inset-inline-start: var(--x);
+  transform: translate(-50%, -50%);
+  z-index: 2;            /* above the constellation lines */
+}
+
+/* --- constellation lines, drawn by js/constellation.js --- */
+.constellation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+.constellation line {
+  stroke: var(--sun);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.6;
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: draw-line 420ms var(--ease) forwards;
+}
+@keyframes draw-line { to { stroke-dashoffset: 0; } }
+
+.star.is-linked .star__glyph {
+  animation-play-state: paused;
+  opacity: 1;
+  filter: drop-shadow(0 0 14px color-mix(in oklab, var(--sun) 80%, transparent));
+}
+.star.is-linked { transform: scale(1.1); }
+
+/* decorative dust — tiny cream sparkles, non-interactive */
+.dust { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.dust span {
+  position: absolute;
+  inset-block-start: var(--y);
+  inset-inline-start: var(--x);
+  width: var(--s, 4px);
+  height: var(--s, 4px);
+  background: var(--c, var(--cream));
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: dust-twinkle var(--blink-dur, 5s) ease-in-out infinite;
+  animation-delay: var(--blink-delay, 0s);
+}
+.dust span.is-star {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+@keyframes dust-twinkle {
+  0%, 100% { opacity: 0.22; }
+  50%      { opacity: 0.75; }
+}
+
+/* --- skill filter states, driven by js/skills.js --- */
+.star {
+  transition: transform 260ms var(--ease-bounce), opacity var(--dur) var(--ease);
+}
+.star.is-dim { opacity: 0.22; }
+.star.is-match .star__glyph {
+  animation: match-pulse 1.1s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px color-mix(in oklab, var(--sun) 90%, transparent));
+}
+@keyframes match-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.16); }
+}
+
+/* --- shooting star, added and removed by js/shooting.js --- */
+.shooting {
+  position: absolute;
+  inset-block-start: var(--sy);
+  inset-inline-start: var(--sx);
+  width: 150px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to left, transparent, var(--cream));
+  pointer-events: none;
+  opacity: 0;
+  animation: shoot 1.5s cubic-bezier(0.3, 0, 0.5, 1) forwards;
+}
+@keyframes shoot {
+  0%   { opacity: 0; transform: rotate(20deg) translateX(-60px) scaleX(0.2); }
+  15%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: rotate(20deg) translateX(460px) scaleX(1); }
+}
+
+.allrepos { margin-top: var(--space-16); font-size: var(--step-meta); }
+.allrepos a { color: var(--accent); text-underline-offset: 4px; }
+
+/* ============================================================
+   MODAL — PRD §7.4. Cream card, plum text.
+   ============================================================ */
+.modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: var(--gutter); }
+.modal[hidden] { display: none; }
+.modal__backdrop {
+  position: absolute; inset: 0;
+  background: color-mix(in oklab, var(--night-950) 72%, transparent);
+  backdrop-filter: blur(6px);
+}
+.modal__card {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: 10px 10px 0 color-mix(in oklab, var(--sun) 85%, transparent);
+  animation: card-in 200ms var(--ease-bounce);
+  transform-origin: var(--origin-x, 50%) var(--origin-y, 50%);
+}
+@keyframes card-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.modal__close {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-4);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0.55;
+}
+.modal__close:hover { opacity: 1; }
+.modal__card h3 { font-size: var(--step-h3); font-weight: 800; padding-inline-end: var(--space-8); }
+.modal__desc { margin-top: var(--space-3); color: color-mix(in oklab, var(--ink) 82%, transparent); }
+.modal__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.modal__tags li, .modal__lang {
+  font-size: 0.8rem;
+  padding: 3px var(--space-3);
+  border: 1.5px solid color-mix(in oklab, var(--ink) 28%, transparent);
+  border-radius: 999px;
+}
+.modal__tags li { background: color-mix(in oklab, var(--sun) 30%, transparent); }
+.modal__lang { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--space-4); }
+.modal__lang i { width: 9px; height: 9px; border-radius: 50%; background: var(--blush); }
+.modal__meta { margin-top: var(--space-4); font-family: var(--font-hand); font-size: 1.15rem; opacity: 0.7; }
+.modal__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+.modal__actions .linkbtn { color: var(--ink); border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
+.modal__actions .linkbtn--primary { background: var(--sun); border-color: var(--ink); }
+.modal__actions .linkbtn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+/* ---------- contact + footer ---------- */
+.contact__email {
+  font-size: var(--step-h3);
+  margin-bottom: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.copybtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px var(--space-3);
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--fg-soft);
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  transition: background var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease-bounce);
+}
+.copybtn:hover { background: var(--sun); color: var(--ink); transform: rotate(-2deg) scale(1.05); }
+.copybtn .icon { width: 0.95em; height: 0.95em; }
+.contact__email a { color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.contact__note { font-family: var(--font-hand); font-size: 1.3rem; color: var(--fg-muted); margin-bottom: var(--space-6); }
+
+.site-footer { padding-block: var(--space-12) var(--space-16); font-size: var(--step-meta); color: var(--fg-muted); }
+.site-footer a { color: var(--fg-soft); }
+
+/* ============================================================
+   RESPONSIVE — PRD §12.3
+   ============================================================ */
+@media (max-width: 479px) {
+  :root { --track-display: var(--track-display-tight); }
+  .site-nav { display: none; }
+  .band { padding-block: var(--space-16); }
+  .hero__sparkle { display: none; }
+}
+@media (min-width: 768px) {
+  .skills { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+}
+@media (min-width: 900px) {
+  .about { grid-template-columns: 1.5fr 1fr; align-items: start; }
+}
+
+/* ============================================================
+   REDUCED MOTION — PRD §5.3, §6.4, §7.5
+   The gradient stays; only animation stops.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .wordmark .ch { opacity: 1; }
+  .caret { opacity: 1; animation: none; }
+  .reveal { opacity: 1; transform: none; }
+  .star__glyph, .dust span { opacity: 1; animation: none; transform: none; }
+  .scrollcue svg, .hero__sparkle { animation: none; }
+}

@@ -1,0 +1,89 @@
+{
+  "username": "hinnaparwezuc",
+
+  "_comment_include": "Repos NOT under hinnaparwezuc — team and org repos, as owner/repo. Fetched individually for live data.",
+  "include": [
+    "Mini-Facebook-Application/mini-facebook",
+    "uc-se-sm26-team09/uc-se-sm26-team09.github.io"
+  ],
+
+  "_comment_manual": "Always shown, whether or not the API can see them (private repo, org that blocks anonymous reads, or no repo at all). If live data for the same title arrives, the live version wins.",
+  "manual": [
+    {
+      "title": "Messenger App",
+      "description": "A real-time messenger web app, shipped as project lead and backend developer on a 5-person Scrum team over three sprints. Public and private chat, chat history, user profiles and online-user tracking, deployed on Azure App Service with GitHub Actions CI/CD. I added live keyword search across history, DOMPurify input sanitization, and converted the UI into a single-page application.",
+      "url": "https://github.com/uc-se-sm26-team09/uc-se-sm26-team09.github.io",
+      "language": "JavaScript",
+      "tags": ["Node.js", "Express", "Socket.IO", "MongoDB", "Azure"],
+      "updated": "2026-08-01"
+    },
+    {
+      "title": "Mini Facebook Application",
+      "description": "A social application built with a team.",
+      "url": "https://github.com/Mini-Facebook-Application/mini-facebook",
+      "language": "JavaScript",
+      "tags": ["Team project"],
+      "updated": "2026-05-01"
+    }
+  ],
+
+  "_comment_exclude": "Never shown. Matching ignores case, spaces, hyphens and underscores.",
+  "exclude": [
+    "portfolio",
+    "dotfiles",
+    "hinnaparwezuc",
+    "hinnaparwezuc.github.io",
+    "Se Parwezhs",
+    "Flask Ec2 User portal"
+  ],
+
+  "_comment_pinned": "Display order for the first stars. Matches either the repo slug or the renamed title below.",
+  "pinned": [
+    "ReFrame",
+    "Messenger App",
+    "Mini Facebook Application",
+    "Visual Search Engine"
+  ],
+
+  "_comment_overrides": "Keyed by repo name, matched loosely. 'title' renames the star; leave a field out to keep GitHub's own value.",
+  "overrides": {
+    "senior design": {
+      "title": "ReFrame",
+      "description": "A University of Cincinnati co-op reflection portal. I lead a three-person team as lead developer, owning the full FastAPI backend over PostgreSQL with role-based access control that scopes records to students, advisors and supervisors. I defined the API contracts and authorization rules, and integrated an LLM that suggests depth-based follow-up questions without its ratings touching grading.",
+      "tags": ["FastAPI", "Python", "PostgreSQL", "React", "LLM"]
+    },
+    "uc-se-sm26-team09.github.io": {
+      "title": "Messenger App",
+      "description": "A real-time messenger web app, shipped as project lead and backend developer on a 5-person Scrum team over three sprints. Public and private chat, chat history, user profiles and online-user tracking, deployed on Azure App Service with GitHub Actions CI/CD. I added live keyword search across history, DOMPurify input sanitization, and converted the UI into a single-page application.",
+      "tags": ["Node.js", "Express", "Socket.IO", "MongoDB", "Azure"]
+    },
+    "mini-facebook": {
+      "title": "Mini Facebook Application"
+    },
+    "visual-search-engine": {
+      "title": "Visual Search Engine",
+      "description": "Image and text search over a shared embedding space — query with an example photo or a natural-language description. I implemented a Hierarchical Navigable Small World (HNSW) graph index from scratch, with layered graph construction and heap-based traversal, reaching 97% top-5 retrieval accuracy on a hand-labeled query set while cutting latency against exact search.",
+      "tags": ["OpenCLIP", "FAISS", "NumPy", "Streamlit"]
+    }
+  },
+
+  "_comment_fallback": "Shown only when GitHub is unreachable. The manual entries above are added on top of these. PRD §8.5",
+  "fallback": [
+    {
+      "title": "ReFrame",
+      "description": "A University of Cincinnati co-op reflection portal. Lead developer on a three-person team, owning a FastAPI backend over PostgreSQL with role-based access control scoping records to students, advisors and supervisors, plus an LLM that suggests depth-based follow-up questions.",
+      "url": "https://github.com/hinnaparwezuc",
+      "language": "Python",
+      "tags": ["FastAPI", "PostgreSQL", "React", "LLM"],
+      "updated": "2026-11-01"
+    },
+    {
+      "title": "Visual Search Engine",
+      "description": "Image and text search over a shared embedding space. An HNSW graph index implemented from scratch, reaching 97% top-5 retrieval accuracy while cutting latency against exact search.",
+      "url": "https://github.com/hinnaparwezuc",
+      "language": "Python",
+      "tags": ["OpenCLIP", "FAISS", "NumPy", "Streamlit"],
+      "updated": "2026-11-01"
+    }
+  ]
+}

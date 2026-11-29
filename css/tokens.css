@@ -1,0 +1,107 @@
+/* ============================================================
+   tokens.css — design tokens
+   Sky ramp sampled from the brand file; plum, blush and cream
+   from the doodle references. PRD §3.1.
+   No pure black anywhere: --ink is a warm deep plum.
+   ============================================================ */
+
+:root {
+  /* ---- Sky: the day-to-night ramp (PRD §3.1, §6.1) ---- */
+  --sky-100: #9CD9E9;
+  --sky-300: #83B5CC;
+  --sky-500: #79A6BF;
+  --sky-700: #567496;
+  --night-900: #0F1D41;
+  --night-950: #071049;
+
+  /* ---- Foreground ---- */
+  --ink: #2B1220;        /* deep plum, from the floral reference — replaces black */
+  --star: #FFFFFF;       /* on the night half */
+
+  /* ---- Accents ---- */
+  --sun: #FFD84D;        /* the bright yellow */
+  --sun-deep: #F5B700;   /* yellow that still passes on light grounds */
+  --cream: #FFF6DC;
+  --blush: #F4B8D5;
+  --cornflower: #7FA9F5;   /* the third pill hue — reads blue against the sky */
+  --maroon: #4C0F10;
+  --periwinkle: #B9C4E8;
+
+  /* ---- Scroll-driven state. Written by js/scroll.js. ----
+     --progress : 0..1 through the whole document
+     --t        : 0..1 across the dusk crossover (48%..68%)        */
+  --progress: 0;
+  --t: 0;
+
+  /* ---- Foreground, set per band ----
+     Interpolating text colour across the dusk produced a muddy
+     mid-state that failed contrast. Instead js/ground.js measures
+     the sky behind each band and gives it .ground-light or
+     .ground-dark, below. The gradient stays continuous; only the
+     text flips, at a section boundary where it is safe. PRD §6.3  */
+  --fg: var(--ink);
+  --fg-soft: #4A2C3D;
+  --fg-muted: #6D5262;
+  --line: var(--maroon);
+  --rule: rgba(43, 18, 32, 0.22);
+  --accent: var(--sun-deep);
+
+  /* ---- Type ---- */
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-body: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", ui-rounded, cursive;
+
+  --track-display: 0.2em;
+  --track-display-tight: 0.1em;
+
+  --step-display: clamp(2.75rem, 11vw, 6rem);
+  --step-h2: clamp(1.5rem, 4vw, 2.25rem);
+  --step-h3: clamp(1.125rem, 2.5vw, 1.375rem);
+  --step-body: clamp(1rem, 1.6vw, 1.0625rem);
+  --step-meta: 0.875rem;
+
+  /* ---- Space ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  --measure: 62ch;
+  --page-max: 1100px;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+
+  /* rounder than before — the cutesy direction */
+  --radius: 14px;
+  --radius-lg: 24px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur: 320ms;
+}
+
+/* ---- The two grounds. js/ground.js picks one per band by
+   measuring the actual sky colour behind it and keeping whichever
+   gives the higher contrast ratio. No band is ever guessed at. ---- */
+.ground-light {
+  --fg: var(--ink);
+  --fg-soft: #4A2C3D;
+  --fg-muted: #6D5262;
+  --line: var(--maroon);
+  --rule: rgba(43, 18, 32, 0.22);
+  --accent: var(--sun-deep);
+}
+.ground-dark {
+  --fg: var(--star);
+  --fg-soft: rgba(255, 255, 255, 0.82);
+  --fg-muted: rgba(255, 255, 255, 0.64);
+  --line: var(--periwinkle);
+  --rule: rgba(255, 255, 255, 0.26);
+  --accent: var(--sun);
+}
