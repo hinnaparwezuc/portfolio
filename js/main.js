@@ -14,6 +14,7 @@ import { initShootingStars } from './shooting.js';
 import { initConstellation } from './constellation.js';
 import { initDoodles } from './doodles.js';
 import { initFlowerPops, initMoon, initSkyBursts, initCaretReplay } from './delight.js';
+import { initAsteroids } from './asteroids.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -75,6 +76,7 @@ function boot() {
   initCaretReplay($('#wordmark'));
   initMoon($('#starfield'));
   initSkyBursts($('#starfield'));
+  initAsteroids($('#gameMount'));
 
   /* last, so it measures against everything else once it has settled */
   initDoodles();

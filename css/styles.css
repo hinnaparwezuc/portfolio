@@ -705,6 +705,72 @@ body.is-locked { overflow: hidden; }
   100% { opacity: 0; translate: var(--dx) var(--dy); scale: 0.3; }
 }
 
+/* --- the game. js/asteroids.js injects all of this --- */
+.game { margin-top: var(--space-12); }
+.game__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.game__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--step-meta);
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--sun);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform var(--dur-fast) var(--ease-bounce), box-shadow var(--dur-fast) var(--ease);
+}
+.game__toggle svg { width: 18px; height: 18px; }
+.game__toggle:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.game__toggle:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.game__hint { font-family: var(--font-hand); font-size: 1.15rem; color: var(--fg-muted); }
+
+.game__panel {
+  position: relative;
+  margin-top: var(--space-6);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  background: color-mix(in oklab, var(--night-950) 45%, transparent);
+}
+.game__canvas { display: block; width: 100%; border-radius: var(--radius); touch-action: none; }
+.game__hud {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-3);
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--fg-soft);
+}
+.game__best { color: var(--fg-muted); }
+.game__lives { margin-inline-start: auto; color: var(--sun); letter-spacing: 2px; }
+.game__canvas:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+
+.game__over {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  background: color-mix(in oklab, var(--night-950) 78%, transparent);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+.game__over[hidden] { display: none; }
+.game__overtext { font-family: var(--font-hand); font-size: 1.6rem; color: var(--star); }
+.game__again {
+  padding: var(--space-3) var(--space-6);
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--sun);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
 .allrepos { margin-top: var(--space-16); font-size: var(--step-meta); }
 .allrepos a { color: var(--accent); text-underline-offset: 4px; }
 
