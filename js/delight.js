@@ -30,43 +30,105 @@ function spawn(parent, el, ms = 1600) {
   setTimeout(() => { if (el.isConnected) done(); }, ms + 400);
 }
 
-/* ---------- 1. flowers ---------- */
+/* ---------- 1. doodles, each with its own reaction ---------- */
 
 const PETAL_TINTS = ['var(--blush)', 'var(--sun)', 'var(--cream)', 'var(--periwinkle)'];
+const BLOSSOM_TINTS = ['var(--blush)', '#EFA8C6', '#FBD2E4'];
+
+/* Geometry of the clicked doodle, in its parent's coordinates. */
+function framesOf(el, host, e) {
+  const hb = host.getBoundingClientRect();
+  const b = el.getBoundingClientRect();
+  return {
+    x: e.clientX - hb.left,
+    y: e.clientY - hb.top,
+    left: b.left - hb.left,
+    top: b.top - hb.top,
+    w: b.width,
+    h: b.height,
+  };
+}
+
+/* A branch sheds blossom: petals drift DOWN and sway, rather than
+   bursting outward the way a popped flower does. */
+function shedPetals(host, g) {
+  for (let i = 0; i < 7; i++) {
+    const p = document.createElement('span');
+    p.className = 'fx petal petal--fall';
+    p.style.setProperty('--px', `${g.left + Math.random() * g.w}px`);
+    p.style.setProperty('--py', `${g.top + g.h * (0.25 + Math.random() * 0.5)}px`);
+    p.style.setProperty('--dx', `${(Math.random() * 2 - 1) * 46}px`);
+    p.style.setProperty('--dy', `${130 + Math.random() * 110}px`);
+    p.style.setProperty('--rot', `${(Math.random() * 2 - 1) * 420}deg`);
+    p.style.setProperty('--c', BLOSSOM_TINTS[i % BLOSSOM_TINTS.length]);
+    p.style.setProperty('--size', `${8 + Math.random() * 6}px`);
+    p.style.animationDelay = `${Math.random() * 260}ms`;
+    spawn(host, p, 2600);
+  }
+}
+
+/* A cloud rains, and now and then throws a bolt. */
+function rain(host, g) {
+  for (let i = 0; i < 13; i++) {
+    const d = document.createElement('span');
+    d.className = 'fx drop';
+    d.style.setProperty('--px', `${g.left + g.w * (0.12 + Math.random() * 0.76)}px`);
+    d.style.setProperty('--py', `${g.top + g.h * 0.72}px`);
+    d.style.setProperty('--dy', `${70 + Math.random() * 90}px`);
+    d.style.setProperty('--dx', `${(Math.random() * 2 - 1) * 10}px`);
+    d.style.animationDelay = `${Math.random() * 320}ms`;
+    d.style.animationDuration = `${0.8 + Math.random() * 0.5}s`;
+    spawn(host, d, 1900);
+  }
+
+  if (Math.random() < 0.45) {
+    const bolt = document.createElement('span');
+    bolt.className = 'fx bolt';
+    bolt.style.setProperty('--px', `${g.left + g.w * 0.5}px`);
+    bolt.style.setProperty('--py', `${g.top + g.h * 0.78}px`);
+    spawn(host, bolt, 900);
+  }
+}
+
+/* Anything else keeps the original outward burst. */
+function burstPetals(host, g) {
+  const n = 9;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('span');
+    p.className = 'fx petal';
+    const angle = (i / n) * Math.PI * 2 + Math.random() * 0.5;
+    const dist = 45 + Math.random() * 65;
+    p.style.setProperty('--px', `${g.x}px`);
+    p.style.setProperty('--py', `${g.y}px`);
+    p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+    p.style.setProperty('--dy', `${Math.sin(angle) * dist + 70}px`);
+    p.style.setProperty('--rot', `${(Math.random() * 2 - 1) * 540}deg`);
+    p.style.setProperty('--c', PETAL_TINTS[i % PETAL_TINTS.length]);
+    p.style.setProperty('--size', `${7 + Math.random() * 7}px`);
+    p.style.animationDelay = `${Math.random() * 90}ms`;
+    spawn(host, p, 1500);
+  }
+}
 
 export function initFlowerPops() {
-  const flowers = document.querySelectorAll('.doodle');
+  document.querySelectorAll('.doodle').forEach((doodle) => {
+    doodle.addEventListener('click', (e) => {
+      const isCloud = doodle.classList.contains('doodle--cloud');
 
-  flowers.forEach((flower) => {
-    flower.addEventListener('click', (e) => {
-      flower.classList.remove('is-popped');
-      void flower.offsetWidth;          // restart the animation
-      flower.classList.add('is-popped');
+      /* a cloud shouldn't bounce like a flower — it jiggles */
+      doodle.classList.remove('is-popped', 'is-jiggled');
+      void doodle.offsetWidth;
+      doodle.classList.add(isCloud ? 'is-jiggled' : 'is-popped');
 
       if (reduced()) return;
 
-      const host = flower.parentElement;
+      const host = doodle.parentElement;
       if (!host) return;
-      const hostBox = host.getBoundingClientRect();
-      const x = e.clientX - hostBox.left;
-      const y = e.clientY - hostBox.top;
+      const g = framesOf(doodle, host, e);
 
-      const n = 9;
-      for (let i = 0; i < n; i++) {
-        const p = document.createElement('span');
-        p.className = 'fx petal';
-        const angle = (i / n) * Math.PI * 2 + Math.random() * 0.5;
-        const dist = 45 + Math.random() * 65;
-        p.style.setProperty('--px', `${x}px`);
-        p.style.setProperty('--py', `${y}px`);
-        p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-        p.style.setProperty('--dy', `${Math.sin(angle) * dist + 70}px`);
-        p.style.setProperty('--rot', `${(Math.random() * 2 - 1) * 540}deg`);
-        p.style.setProperty('--c', PETAL_TINTS[i % PETAL_TINTS.length]);
-        p.style.setProperty('--size', `${7 + Math.random() * 7}px`);
-        p.style.animationDelay = `${Math.random() * 90}ms`;
-        spawn(host, p, 1500);
-      }
+      if (isCloud) rain(host, g);
+      else if (doodle.classList.contains('doodle--branch')) shedPetals(host, g);
+      else burstPetals(host, g);
     });
   });
 }

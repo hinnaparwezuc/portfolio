@@ -97,13 +97,15 @@ export function initAsteroids(mount) {
   let pointerX = null, pointerDown = false;
 
   function resize() {
-    const w = panel.clientWidth || mount.clientWidth || 600;
+    /* measure the canvas itself, not the panel — panel.clientWidth
+       includes its padding, which made the canvas overhang by 32px */
+    const w = canvas.clientWidth || 600;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = w;
     H = Math.max(300, Math.min(420, Math.round(w * 0.55)));
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
-    canvas.style.width = `${W}px`;
+    /* width stays at CSS 100%; only the backing store is set here */
     canvas.style.height = `${H}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (ship) ship.x = Math.min(ship.x, W - 20);
@@ -345,7 +347,6 @@ export function initAsteroids(mount) {
       resize();
       reset();
       start();
-      canvas.focus();
     } else {
       pause();
     }

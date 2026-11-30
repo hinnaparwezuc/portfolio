@@ -146,6 +146,68 @@ body.is-locked { overflow: hidden; }
   100% { opacity: 0; translate: var(--dx) var(--dy); rotate: var(--rot); scale: 0.8; }
 }
 
+/* ---- a branch sheds blossom: slower, downward, with a sway ---- */
+.petal--fall {
+  animation: petal-drift 2.3s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+@keyframes petal-drift {
+  0%   { opacity: 0; translate: 0 0; rotate: 0deg; scale: 0.5; }
+  12%  { opacity: 1; scale: 1; }
+  35%  { translate: calc(var(--dx) * 0.6) calc(var(--dy) * 0.3); }
+  65%  { translate: calc(var(--dx) * -0.3) calc(var(--dy) * 0.62); }
+  100% { opacity: 0; translate: var(--dx) var(--dy); rotate: var(--rot); scale: 0.85; }
+}
+
+/* ---- a cloud rains ---- */
+.drop {
+  position: absolute !important;
+  inset-block-start: var(--py);
+  inset-inline-start: var(--px);
+  width: 4px;
+  height: 13px;
+  background: var(--cream);
+  border-radius: 60% 60% 60% 60% / 90% 90% 40% 40%;
+  pointer-events: none;
+  z-index: 2;
+  animation: drop-fall 1s cubic-bezier(0.45, 0, 0.9, 1) forwards;
+}
+@keyframes drop-fall {
+  0%   { opacity: 0; translate: 0 0; scale: 0.6; }
+  15%  { opacity: 0.95; scale: 1; }
+  100% { opacity: 0; translate: var(--dx) var(--dy); scale: 0.9; }
+}
+
+/* ---- and now and then, a bolt ---- */
+.bolt {
+  position: absolute !important;
+  inset-block-start: var(--py);
+  inset-inline-start: var(--px);
+  width: 26px;
+  height: 56px;
+  margin-inline-start: -13px;
+  background: var(--sun);
+  clip-path: polygon(58% 0, 20% 54%, 46% 54%, 32% 100%, 82% 40%, 52% 40%, 74% 0);
+  filter: drop-shadow(0 0 10px color-mix(in oklab, var(--sun) 70%, transparent));
+  pointer-events: none;
+  z-index: 2;
+  animation: bolt-flash 620ms steps(1, end) forwards;
+}
+@keyframes bolt-flash {
+  0%, 18%  { opacity: 0; }
+  20%, 34% { opacity: 1; }
+  36%, 48% { opacity: 0; }
+  50%, 72% { opacity: 1; }
+  74%, 100% { opacity: 0; }
+}
+
+/* a cloud shouldn't spring like a flower */
+.doodle.is-jiggled { animation: jiggle 560ms var(--ease); }
+@keyframes jiggle {
+  0%, 100% { scale: 1;             rotate: 0deg; }
+  25%      { scale: 1.06 0.95;     rotate: -1.5deg; }
+  60%      { scale: 0.97 1.04;     rotate: 1.5deg; }
+}
+
 /* ---------- header ---------- */
 .site-header {
   position: fixed;
@@ -234,7 +296,35 @@ body.is-locked { overflow: hidden; }
 /* a drawn sun, same hand-drawn language as the flowers. A soft
    yellow gradient over blue blends to olive, so this one is a
    near-solid fill instead. */
-.doodle--sunface { color: var(--sun); opacity: 0.95; }
+/* Branches and clouds carry the hero, so they keep full opacity
+   rather than sitting back as a tint. */
+.doodle--branch { opacity: 1; }
+.doodle--cloud  { opacity: 1; }
+/* distant clouds: lighter, further back */
+.doodle--cloud-soft { opacity: 0.55; }
+
+/* Everything up here floats — nothing is rooted. These animate
+   `transform`, never `translate`: js/doodles.js owns translate for
+   the collision nudge and the two must not fight. */
+.doodle--float  { animation: float-a 9s ease-in-out infinite; }
+.doodle--float2 { animation: float-a 11s ease-in-out infinite 1.2s; }
+.doodle--drift  { animation: drift-a 22s ease-in-out infinite; }
+.doodle--drift2 { animation: drift-a 29s ease-in-out infinite 3s; }
+@keyframes float-a {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50%      { transform: translate(0, -12px) rotate(-2deg); }
+}
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(22px, -8px); }
+}
+/* mirrored copies need the flip folded into the keyframes, or the
+   animation's transform would discard it */
+.doodle--flip.doodle--float { animation-name: float-a-flip; }
+@keyframes float-a-flip {
+  0%, 100% { transform: scaleX(-1) translate(0, 0) rotate(0deg); }
+  50%      { transform: scaleX(-1) translate(0, -12px) rotate(-2deg); }
+}
 @keyframes caret-blink {
   0%, 49.99% { opacity: 1; }
   50%, 100%  { opacity: 0; }
@@ -352,14 +442,8 @@ body.is-locked { overflow: hidden; }
   color: var(--fg-soft);
 }
 
-.band--centered { text-align: center; }
-.band--centered .about__text { margin-inline: auto; }
-.band--centered .facts { justify-content: center; }
-/* card interiors stay left-aligned — centred lists are hard to scan */
-.band--centered .edu { text-align: start; }
-
 .about { display: grid; gap: var(--space-12); }
-.about__text { max-width: 58ch; display: grid; gap: var(--space-4); color: var(--fg-soft); }
+.about__text { max-width: var(--measure); display: grid; gap: var(--space-4); color: var(--fg-soft); }
 .about__text strong { color: var(--fg); font-weight: 700; }
 
 .facts {
@@ -812,7 +896,7 @@ body.is-locked { overflow: hidden; }
 }
 .game__best { color: var(--fg-muted); }
 .game__lives { margin-inline-start: auto; color: var(--sun); letter-spacing: 2px; }
-.game__canvas:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+.game__canvas:focus-visible { outline: 2px solid var(--sun); outline-offset: -2px; }
 
 .game__over {
   position: absolute;
@@ -938,8 +1022,8 @@ body.is-locked { overflow: hidden; }
 @media (min-width: 768px) {
   .skills { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }
-@media (min-width: 700px) {
-  .about__side { grid-template-columns: 1fr 1fr; }
+@media (min-width: 900px) {
+  .about { grid-template-columns: 1.5fr 1fr; align-items: start; }
 }
 
 /* ============================================================
