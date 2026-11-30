@@ -54,7 +54,7 @@ export function initFlowerPops() {
       const n = 9;
       for (let i = 0; i < n; i++) {
         const p = document.createElement('span');
-        p.className = 'petal';
+        p.className = 'fx petal';
         const angle = (i / n) * Math.PI * 2 + Math.random() * 0.5;
         const dist = 45 + Math.random() * 65;
         p.style.setProperty('--px', `${x}px`);

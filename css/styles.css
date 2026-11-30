@@ -111,8 +111,11 @@ body.is-locked { overflow: hidden; }
   .doodle { opacity: 0.35; }
   .doodle--hide-sm { display: none; }
 }
-/* content sits above the doodles; the doodles themselves keep z-index 0 */
-.band > .wrap > *:not(.doodle) { position: relative; z-index: 1; }
+/* Content sits above the doodles; the doodles keep z-index 0.
+   `.fx` is excluded too — particles position themselves absolutely at
+   a click point, and this rule would otherwise force them back into
+   normal flow and win on specificity. */
+.band > .wrap > *:not(.doodle):not(.fx) { position: relative; z-index: 1; }
 
 /* ---- click a flower ----
    `scale` and `rotate` are their own properties, so the pop composes
@@ -126,7 +129,7 @@ body.is-locked { overflow: hidden; }
 }
 
 .petal {
-  position: absolute;
+  position: absolute !important;
   inset-block-start: var(--py);
   inset-inline-start: var(--px);
   width: var(--size, 10px);
@@ -725,7 +728,28 @@ body.is-locked { overflow: hidden; }
 .game__toggle svg { width: 18px; height: 18px; }
 .game__toggle:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
 .game__toggle:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-.game__hint { font-family: var(--font-hand); font-size: 1.15rem; color: var(--fg-muted); }
+.game__directions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-4);
+  font-size: var(--step-meta);
+  color: var(--fg-soft);
+}
+.game__directions span { display: inline-flex; align-items: center; gap: 6px; }
+.game__goal { font-family: var(--font-hand); font-size: 1.15rem; color: var(--fg-muted); }
+.game__directions kbd {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 5px 8px;
+  color: var(--ink);
+  background: var(--cream);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 color-mix(in oklab, var(--ink) 55%, transparent);
+}
 
 .game__panel {
   position: relative;

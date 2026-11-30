@@ -53,9 +53,14 @@ export function initAsteroids(mount) {
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
         <span>Play asteroid field</span>
       </button>
-      <p class="game__hint">arrow keys to move, space to shoot — or just drag</p>
     </div>
     <div class="game__panel" hidden>
+      <p class="game__directions">
+        <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> move</span>
+        <span><kbd>space</kbd> shoot</span>
+        <span>or drag on the sky</span>
+        <span class="game__goal">shoot the asteroids before they reach you</span>
+      </p>
       <canvas class="game__canvas" tabindex="0" aria-label="Asteroid field game. Move with arrow keys, shoot with space."></canvas>
       <div class="game__hud">
         <span class="game__score" role="status" aria-live="polite">score 0</span>
