@@ -13,6 +13,7 @@ import { initSkills } from './skills.js';
 import { initShootingStars } from './shooting.js';
 import { initConstellation } from './constellation.js';
 import { initDoodles } from './doodles.js';
+import { initFlowerPops, initMoon, initSkyBursts, initCaretReplay } from './delight.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -68,6 +69,12 @@ function boot() {
     initShootingStars($('#starfield'));
     initConstellation({ container: $('#starfield'), stars: stars ?? [] });
   });
+
+  /* the small things. PRD §15.2 */
+  initFlowerPops();
+  initCaretReplay($('#wordmark'));
+  initMoon($('#starfield'));
+  initSkyBursts($('#starfield'));
 
   /* last, so it measures against everything else once it has settled */
   initDoodles();

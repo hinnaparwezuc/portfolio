@@ -86,7 +86,10 @@ body.is-locked { overflow: hidden; }
   position: absolute;
   color: var(--line);
   opacity: 0.5;
-  pointer-events: none;
+  /* clickable — js/delight.js pops them. Content sits at z-index 1,
+     so a doodle only ever catches a click in empty space. */
+  pointer-events: auto;
+  cursor: pointer;
   z-index: 0;
   /* `translate` is its own property, so js/doodles.js can nudge a
      flower sideways without fighting the sway animation or --flip */
@@ -110,6 +113,35 @@ body.is-locked { overflow: hidden; }
 }
 /* content sits above the doodles; the doodles themselves keep z-index 0 */
 .band > .wrap > *:not(.doodle) { position: relative; z-index: 1; }
+
+/* ---- click a flower ----
+   `scale` and `rotate` are their own properties, so the pop composes
+   with --flip's transform and the nudge from js/doodles.js. */
+.doodle.is-popped { animation: pop 620ms var(--ease-bounce); }
+@keyframes pop {
+  0%   { scale: 1;    rotate: 0deg; }
+  25%  { scale: 1.22; rotate: -8deg; }
+  55%  { scale: 0.94; rotate: 5deg; }
+  100% { scale: 1;    rotate: 0deg; }
+}
+
+.petal {
+  position: absolute;
+  inset-block-start: var(--py);
+  inset-inline-start: var(--px);
+  width: var(--size, 10px);
+  height: var(--size, 10px);
+  background: var(--c, var(--blush));
+  border-radius: 60% 0 60% 0;
+  pointer-events: none;
+  z-index: 2;
+  animation: petal-fall 1.4s cubic-bezier(0.25, 0.6, 0.4, 1) forwards;
+}
+@keyframes petal-fall {
+  0%   { opacity: 0; translate: 0 0; rotate: 0deg; scale: 0.4; }
+  18%  { opacity: 1; scale: 1; }
+  100% { opacity: 0; translate: var(--dx) var(--dy); rotate: var(--rot); scale: 0.8; }
+}
 
 /* ---------- header ---------- */
 .site-header {
@@ -605,6 +637,72 @@ body.is-locked { overflow: hidden; }
   15%  { opacity: 1; }
   80%  { opacity: 1; }
   100% { opacity: 0; transform: rotate(20deg) translateX(460px) scaleX(1); }
+}
+
+/* --- the moon: click it for a meteor shower. js/delight.js --- */
+.moon {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 8px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  color: var(--cream);
+  border-radius: 999px;
+  transition: transform 300ms var(--ease-bounce), filter 300ms var(--ease);
+  filter: drop-shadow(0 0 14px color-mix(in oklab, var(--cream) 45%, transparent));
+}
+.moon svg { width: 52px; height: 52px; }
+.moon__hint {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--cream);
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  white-space: nowrap;
+}
+.moon:hover, .moon:focus-visible { transform: scale(1.1) rotate(-8deg); }
+.moon:hover .moon__hint, .moon:focus-visible .moon__hint { opacity: 0.85; transform: none; }
+.moon.is-wished { animation: wish 700ms var(--ease-bounce); }
+@keyframes wish {
+  0%   { scale: 1; }
+  35%  { scale: 1.3; filter: drop-shadow(0 0 30px var(--cream)); }
+  100% { scale: 1; }
+}
+@media (max-width: 767px) { .moon__hint { display: none; } .moon svg { width: 40px; height: 40px; } }
+
+/* --- click the empty sky --- */
+.burst-ring, .burst-spark {
+  position: absolute;
+  inset-block-start: var(--py);
+  inset-inline-start: var(--px);
+  pointer-events: none;
+  z-index: 2;
+}
+.burst-ring {
+  width: 10px; height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 2px solid var(--sun);
+  border-radius: 50%;
+  animation: ring-out 700ms var(--ease) forwards;
+}
+@keyframes ring-out {
+  0%   { opacity: 0.9; scale: 0.3; }
+  100% { opacity: 0;   scale: 5; }
+}
+.burst-spark {
+  width: 5px; height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: var(--cream);
+  border-radius: 50%;
+  animation: spark-out 700ms var(--ease) forwards;
+}
+@keyframes spark-out {
+  0%   { opacity: 1; translate: 0 0; scale: 1; }
+  100% { opacity: 0; translate: var(--dx) var(--dy); scale: 0.3; }
 }
 
 .allrepos { margin-top: var(--space-16); font-size: var(--step-meta); }

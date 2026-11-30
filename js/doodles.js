@@ -13,7 +13,7 @@
 
 const TEXT_SEL = [
   'h1', 'h2', 'h3', 'p', 'li', 'figure', 'img',
-  '.edu', '.pills', '.star', '.linkbtn', '.scrollcue',
+  '.edu', '.pills', '.star', '.linkbtn', '.scrollcue', '.moon',
 ].join(',');
 
 const PAD = 10;        // breathing room around text, px

@@ -15,26 +15,43 @@ const reduced = () =>
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function initTypewriter(wordmark) {
-  if (!wordmark) return;
+let typing = false;
 
+/* Type the name once. Exported so the caret can replay it. */
+export async function typeName(wordmark, { delay = 0 } = {}) {
+  if (!wordmark || typing) return;
   const chars = [...wordmark.querySelectorAll('.ch')];
-  const reveals = [...document.querySelectorAll('[data-reveal]')]
-    .sort((a, b) => a.dataset.reveal - b.dataset.reveal);
+  if (!chars.length) return;
 
   if (reduced()) {
     chars.forEach((c) => c.classList.add('is-in'));
-    reveals.forEach((r) => r.classList.add('is-in'));
     return;
   }
 
-  await wait(INITIAL_DELAY);
+  typing = true;
+  chars.forEach((c) => c.classList.remove('is-in'));
+  await wait(delay);
 
   for (const ch of chars) {
     ch.classList.add('is-in');
     await wait(STEP + (Math.random() * 2 - 1) * JITTER);
   }
+  typing = false;
+}
 
+export async function initTypewriter(wordmark) {
+  if (!wordmark) return;
+
+  const reveals = [...document.querySelectorAll('[data-reveal]')]
+    .sort((a, b) => a.dataset.reveal - b.dataset.reveal);
+
+  if (reduced()) {
+    await typeName(wordmark);
+    reveals.forEach((r) => r.classList.add('is-in'));
+    return;
+  }
+
+  await typeName(wordmark, { delay: INITIAL_DELAY });
   await wait(300);
 
   for (const el of reveals) {
