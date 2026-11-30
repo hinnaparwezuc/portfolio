@@ -115,7 +115,7 @@ body.is-locked { overflow: hidden; }
    `.fx` is excluded too — particles position themselves absolutely at
    a click point, and this rule would otherwise force them back into
    normal flow and win on specificity. */
-.band > .wrap > *:not(.doodle):not(.fx):not(.sun) { position: relative; z-index: 1; }
+.band > .wrap > *:not(.doodle):not(.fx) { position: relative; z-index: 1; }
 
 /* ---- click a flower ----
    `scale` and `rotate` are their own properties, so the pop composes
@@ -231,35 +231,10 @@ body.is-locked { overflow: hidden; }
   animation: caret-blink 1060ms steps(1, end) infinite;
 }
 
-/* ---- the sun: fills the hero's empty half and answers the moon
-   down in the night sky. Decorative, behind everything. ---- */
-.sun {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: 2%;
-  width: clamp(200px, 30vw, 380px);
-  aspect-ratio: 1;
-  translate: 0 -50%;
-  pointer-events: none;
-  z-index: 0;
-}
-.sun__disc, .sun__rays { position: absolute; inset: 0; border-radius: 50%; }
-.sun__disc {
-  inset: 18%;
-  background: radial-gradient(circle at 42% 38%,
-    color-mix(in oklab, var(--sun) 72%, transparent),
-    color-mix(in oklab, var(--sun) 26%, transparent) 68%,
-    transparent 72%);
-}
-.sun__rays {
-  background: conic-gradient(from 0deg,
-    color-mix(in oklab, var(--sun) 40%, transparent) 0 2.2deg, transparent 2.2deg 15deg);
-  -webkit-mask: radial-gradient(circle, transparent 42%, #000 46%, #000 78%, transparent 82%);
-  mask: radial-gradient(circle, transparent 42%, #000 46%, #000 78%, transparent 82%);
-  animation: spin-slow 120s linear infinite;
-  opacity: 0.75;
-}
-@media (max-width: 767px) { .sun { inset-inline-end: -14%; opacity: 0.6; } }
+/* a drawn sun, same hand-drawn language as the flowers. A soft
+   yellow gradient over blue blends to olive, so this one is a
+   near-solid fill instead. */
+.doodle--sunface { color: var(--sun); opacity: 0.95; }
 @keyframes caret-blink {
   0%, 49.99% { opacity: 1; }
   50%, 100%  { opacity: 0; }
@@ -280,21 +255,9 @@ body.is-locked { overflow: hidden; }
   font-size: clamp(1.15rem, 2.6vw, 1.6rem);
   line-height: 1.5;
   color: var(--ink);
-  max-width: 22ch;
+  max-width: 32ch;
 }
 .hero__role b { font-weight: 700; color: var(--ink); }
-
-/* A pill behind the words, not a band across them — the old gradient
-   sat at mid-height and read as a redaction bar. */
-.mark {
-  padding: 0.1em 0.45em;
-  background: var(--sun);
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: 2px 2px 0 var(--ink);
-}
 
 .reveal { opacity: 0; transform: translateY(10px); }
 .reveal.is-in {
@@ -389,8 +352,14 @@ body.is-locked { overflow: hidden; }
   color: var(--fg-soft);
 }
 
+.band--centered { text-align: center; }
+.band--centered .about__text { margin-inline: auto; }
+.band--centered .facts { justify-content: center; }
+/* card interiors stay left-aligned — centred lists are hard to scan */
+.band--centered .edu { text-align: start; }
+
 .about { display: grid; gap: var(--space-12); }
-.about__text { max-width: var(--measure); display: grid; gap: var(--space-4); color: var(--fg-soft); }
+.about__text { max-width: 58ch; display: grid; gap: var(--space-4); color: var(--fg-soft); }
 .about__text strong { color: var(--fg); font-weight: 700; }
 
 .facts {
@@ -969,8 +938,8 @@ body.is-locked { overflow: hidden; }
 @media (min-width: 768px) {
   .skills { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }
-@media (min-width: 900px) {
-  .about { grid-template-columns: 1.5fr 1fr; align-items: start; }
+@media (min-width: 700px) {
+  .about__side { grid-template-columns: 1fr 1fr; }
 }
 
 /* ============================================================

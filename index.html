@@ -70,10 +70,7 @@
   <!-- ===== BAND 1 — Hero. 0%, --sky-100 ===== -->
   <section class="band band--hero ground-light" id="top">
     <div class="wrap">
-      <div class="sun" aria-hidden="true">
-        <span class="sun__rays"></span>
-        <span class="sun__disc"></span>
-      </div>
+      <svg class="doodle doodle--sunface" style="inset-block-start:16%; inset-inline-end:14%; width:clamp(120px, 16vw, 186px)" aria-hidden="true" focusable="false"><use href="#d-sun"/></svg>
       <svg class="doodle doodle--blush doodle--sway" style="inset-block-start:2%; inset-inline-end:1%; width:clamp(104px, 13vw, 156px)" aria-hidden="true" focusable="false"><use href="#d-tulip"/></svg>
       <svg class="doodle doodle--blush doodle--sway2 doodle--hide-sm" style="inset-block-start:42%; inset-inline-end:5%; width:112px" aria-hidden="true" focusable="false"><use href="#d-daisy"/></svg>
       <svg class="doodle doodle--sun doodle--sway doodle--hide-sm" style="inset-block-start:68%; inset-inline-end:22%; width:98px" aria-hidden="true" focusable="false"><use href="#d-sprig"/></svg>
@@ -99,7 +96,7 @@
 
       <p class="hero__role reveal" data-reveal="1">
         <b>Computer Science @ University of Cincinnati.</b><br>
-        I build <span class="mark">AI agents</span>, data pipelines and backends.
+        I build AI agents, data pipelines and backends.
       </p>
 
       <ul class="linkrow reveal" data-reveal="2">
@@ -120,7 +117,7 @@
   </section>
 
   <!-- ===== BAND 2 — About. 10%, --sky-300 ===== -->
-  <section class="band ground-light" id="about" aria-labelledby="about-h">
+  <section class="band ground-light band--centered" id="about" aria-labelledby="about-h">
     <div class="wrap">
       <svg class="doodle doodle--sun doodle--sway2 doodle--hide-sm" style="inset-block-start:7%; inset-inline-start:-4.5rem; width:112px" aria-hidden="true" focusable="false"><use href="#d-sprig"/></svg>
       <svg class="doodle doodle--blush doodle--sway doodle--hide-sm" style="inset-block-end:-1rem; inset-inline-end:-4rem; width:136px" aria-hidden="true" focusable="false"><use href="#d-tulip"/></svg>
@@ -374,6 +371,13 @@
       <path d="M48 118c-14-3-24-14-26-28 14 0 25 9 28 22" fill="currentColor" fill-opacity=".28"/>
       <path d="M50 86c14-4 23-16 24-30-14 1-25 10-27 24" fill="currentColor" fill-opacity=".28"/>
       <path d="M53 54c-13-4-22-15-23-28 13 1 23 10 25 23" fill="currentColor" fill-opacity=".28"/>
+    </g>
+  </symbol>
+
+  <symbol id="d-sun" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="28" fill="currentColor" fill-opacity=".9" stroke="currentColor" stroke-width="5"/>
+    <g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M98 60h14M86.9 86.9l9.9 9.9M60 98v14M33.1 86.9l-9.9 9.9M22 60H8M33.1 33.1l-9.9-9.9M60 22V8M86.9 33.1l9.9-9.9"/>
     </g>
   </symbol>
 
