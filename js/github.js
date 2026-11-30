@@ -62,7 +62,9 @@ function normalize(repo, config) {
     description: over.description ?? repo.description ?? '',
     url: repo.html_url,
     demo: over.demo ?? (repo.homepage || null),
-    language: repo.language ?? null,
+    /* overridable: GitHub guesses by file count, which calls a
+       .github.io repo "HTML" and leaves some repos unclassified */
+    language: over.language ?? repo.language ?? null,
     tags: over.tags ?? repo.topics ?? [],
     stars: repo.stargazers_count ?? 0,
     updated: repo.pushed_at ?? null,

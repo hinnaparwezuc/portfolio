@@ -1,13 +1,13 @@
 {
   "username": "hinnaparwezuc",
 
-  "_comment_include": "Repos NOT under hinnaparwezuc — team and org repos, as owner/repo. Fetched individually for live data.",
+  "_comment_include": "Repos NOT under hinnaparwezuc — team and org repos, as owner/repo. Fetched individually for live data. Both verified public.",
   "include": [
     "Mini-Facebook-Application/mini-facebook",
     "uc-se-sm26-team09/uc-se-sm26-team09.github.io"
   ],
 
-  "_comment_manual": "Always shown, whether or not the API can see them (private repo, org that blocks anonymous reads, or no repo at all). If live data for the same title arrives, the live version wins.",
+  "_comment_manual": "Always shown, whether or not the API can see them. If live data for the same title arrives, the live version wins.",
   "manual": [
     {
       "title": "Messenger App",
@@ -16,14 +16,6 @@
       "language": "JavaScript",
       "tags": ["Node.js", "Express", "Socket.IO", "MongoDB", "Azure"],
       "updated": "2026-08-01"
-    },
-    {
-      "title": "Mini Facebook Application",
-      "description": "A social application built with a team.",
-      "url": "https://github.com/Mini-Facebook-Application/mini-facebook",
-      "language": "JavaScript",
-      "tags": ["Team project"],
-      "updated": "2026-05-01"
     }
   ],
 
@@ -33,37 +25,48 @@
     "dotfiles",
     "hinnaparwezuc",
     "hinnaparwezuc.github.io",
-    "Se Parwezhs",
-    "Flask Ec2 User portal"
+    "se-parwezhs",
+    "flask-ec2-user-portal",
+    "CS4092-Library"
   ],
 
   "_comment_pinned": "Display order for the first stars. Matches either the repo slug or the renamed title below.",
   "pinned": [
     "ReFrame",
+    "Agent FSM Guardrails",
+    "Visual Similarity Search",
     "Messenger App",
-    "Mini Facebook Application",
-    "Visual Search Engine"
+    "Mini Facebook Application"
   ],
 
-  "_comment_overrides": "Keyed by repo name, matched loosely. 'title' renames the star; leave a field out to keep GitHub's own value.",
+  "_comment_overrides": "Keyed by the EXACT repo slug (matched loosely: case, spaces, hyphens and underscores ignored). 'title' renames the star; leave a field out to keep GitHub's own value.",
   "overrides": {
-    "senior design": {
+    "Senior-Design": {
       "title": "ReFrame",
+      "language": "Python",
       "description": "A University of Cincinnati co-op reflection portal. I lead a three-person team as lead developer, owning the full FastAPI backend over PostgreSQL with role-based access control that scopes records to students, advisors and supervisors. I defined the API contracts and authorization rules, and integrated an LLM that suggests depth-based follow-up questions without its ratings touching grading.",
       "tags": ["FastAPI", "Python", "PostgreSQL", "React", "LLM"]
     },
-    "uc-se-sm26-team09.github.io": {
-      "title": "Messenger App",
-      "description": "A real-time messenger web app, shipped as project lead and backend developer on a 5-person Scrum team over three sprints. Public and private chat, chat history, user profiles and online-user tracking, deployed on Azure App Service with GitHub Actions CI/CD. I added live keyword search across history, DOMPurify input sanitization, and converted the UI into a single-page application.",
-      "tags": ["Node.js", "Express", "Socket.IO", "MongoDB", "Azure"]
+    "Agent-FSM-Guardrails": {
+      "title": "Agent FSM Guardrails",
+      "description": "Deterministic finite-state-machine guardrails for validating and constraining LLM agent workflows — the agent can only move along transitions the machine allows, so invalid tool calls and off-script behaviour are caught by construction rather than by prompt instructions.",
+      "tags": ["Python", "LLM agents", "State machines", "Validation"]
+    },
+    "Visual-Similarity-Search": {
+      "title": "Visual Similarity Search",
+      "description": "Search photos just by describing them. Built on CLIP embeddings with a Hierarchical Navigable Small World (HNSW) index written from scratch — layered graph construction and heap-based traversal — running 2.4× faster than exact search at 99.9% recall. Ships with a web app, a REST API, Docker and 96 tests.",
+      "tags": ["Python", "CLIP", "HNSW", "FAISS", "FastAPI", "Docker"]
     },
     "mini-facebook": {
-      "title": "Mini Facebook Application"
+      "title": "Mini Facebook Application",
+      "description": "A secure full-stack social networking application in PHP and MySQL, built with a team. Session-based authentication, full CRUD on posts and comments, role-based access control separating what members and administrators can reach, and a user administration panel.",
+      "tags": ["PHP", "MySQL", "Authentication", "RBAC"]
     },
-    "visual-search-engine": {
-      "title": "Visual Search Engine",
-      "description": "Image and text search over a shared embedding space — query with an example photo or a natural-language description. I implemented a Hierarchical Navigable Small World (HNSW) graph index from scratch, with layered graph construction and heap-based traversal, reaching 97% top-5 retrieval accuracy on a hand-labeled query set while cutting latency against exact search.",
-      "tags": ["OpenCLIP", "FAISS", "NumPy", "Streamlit"]
+    "uc-se-sm26-team09.github.io": {
+      "title": "Messenger App",
+      "language": "JavaScript",
+      "description": "A real-time messenger web app, shipped as project lead and backend developer on a 5-person Scrum team over three sprints. Public and private chat, chat history, user profiles and online-user tracking, deployed on Azure App Service with GitHub Actions CI/CD. I added live keyword search across history, DOMPurify input sanitization, and converted the UI into a single-page application.",
+      "tags": ["Node.js", "Express", "Socket.IO", "MongoDB", "Azure"]
     }
   },
 
@@ -71,19 +74,35 @@
   "fallback": [
     {
       "title": "ReFrame",
-      "description": "A University of Cincinnati co-op reflection portal. Lead developer on a three-person team, owning a FastAPI backend over PostgreSQL with role-based access control scoping records to students, advisors and supervisors, plus an LLM that suggests depth-based follow-up questions.",
-      "url": "https://github.com/hinnaparwezuc",
+      "description": "A University of Cincinnati co-op reflection portal. Lead developer on a three-person team, owning a FastAPI backend over PostgreSQL with role-based access control, plus an LLM that suggests depth-based follow-up questions.",
+      "url": "https://github.com/hinnaparwezuc/Senior-Design",
       "language": "Python",
       "tags": ["FastAPI", "PostgreSQL", "React", "LLM"],
-      "updated": "2026-11-01"
+      "updated": "2026-11-29"
     },
     {
-      "title": "Visual Search Engine",
-      "description": "Image and text search over a shared embedding space. An HNSW graph index implemented from scratch, reaching 97% top-5 retrieval accuracy while cutting latency against exact search.",
-      "url": "https://github.com/hinnaparwezuc",
+      "title": "Agent FSM Guardrails",
+      "description": "Deterministic finite-state-machine guardrails for validating and constraining LLM agent workflows.",
+      "url": "https://github.com/hinnaparwezuc/Agent-FSM-Guardrails",
       "language": "Python",
-      "tags": ["OpenCLIP", "FAISS", "NumPy", "Streamlit"],
-      "updated": "2026-11-01"
+      "tags": ["Python", "LLM agents", "State machines"],
+      "updated": "2026-09-16"
+    },
+    {
+      "title": "Visual Similarity Search",
+      "description": "CLIP embeddings with a from-scratch HNSW index: 2.4× faster than exact search at 99.9% recall. Web app, REST API, Docker and 96 tests included.",
+      "url": "https://github.com/hinnaparwezuc/Visual-Similarity-Search",
+      "language": "Python",
+      "tags": ["Python", "CLIP", "HNSW", "FAISS", "Docker"],
+      "updated": "2026-10-28"
+    },
+    {
+      "title": "Mini Facebook Application",
+      "description": "A secure full-stack social networking application in PHP and MySQL: authentication, CRUD posts and comments, role-based access control and user administration.",
+      "url": "https://github.com/Mini-Facebook-Application/mini-facebook",
+      "language": "PHP",
+      "tags": ["PHP", "MySQL", "Authentication", "RBAC"],
+      "updated": "2026-09-16"
     }
   ]
 }
