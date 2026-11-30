@@ -115,7 +115,7 @@ body.is-locked { overflow: hidden; }
    `.fx` is excluded too — particles position themselves absolutely at
    a click point, and this rule would otherwise force them back into
    normal flow and win on specificity. */
-.band > .wrap > *:not(.doodle):not(.fx) { position: relative; z-index: 1; }
+.band > .wrap > *:not(.doodle):not(.fx):not(.sun) { position: relative; z-index: 1; }
 
 /* ---- click a flower ----
    `scale` and `rotate` are their own properties, so the pop composes
@@ -216,17 +216,50 @@ body.is-locked { overflow: hidden; }
 .wordmark .ch { display: inline-block; opacity: 0; }
 .wordmark .ch.is-in { opacity: 1; }
 
-/* bright yellow caret, outlined so it stays visible on baby blue */
+/* A caret, not a block. The old one was nearly as wide as a letter
+   and read as a missing glyph. Slim bar, yellow with a plum outline
+   so it still carries against the sky. */
 .caret {
   display: inline-block;
-  width: 0.46em;
-  height: 0.8em;
-  margin-inline-start: -0.08em;
+  width: 0.16em;
+  min-width: 10px;
+  height: 0.84em;
+  margin-inline-start: 0.1em;
   border-radius: 3px;
   background: var(--sun);
-  box-shadow: 0 0 0 2.5px var(--ink);
+  box-shadow: 0 0 0 2px var(--ink);
   animation: caret-blink 1060ms steps(1, end) infinite;
 }
+
+/* ---- the sun: fills the hero's empty half and answers the moon
+   down in the night sky. Decorative, behind everything. ---- */
+.sun {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 2%;
+  width: clamp(200px, 30vw, 380px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.sun__disc, .sun__rays { position: absolute; inset: 0; border-radius: 50%; }
+.sun__disc {
+  inset: 18%;
+  background: radial-gradient(circle at 42% 38%,
+    color-mix(in oklab, var(--sun) 72%, transparent),
+    color-mix(in oklab, var(--sun) 26%, transparent) 68%,
+    transparent 72%);
+}
+.sun__rays {
+  background: conic-gradient(from 0deg,
+    color-mix(in oklab, var(--sun) 40%, transparent) 0 2.2deg, transparent 2.2deg 15deg);
+  -webkit-mask: radial-gradient(circle, transparent 42%, #000 46%, #000 78%, transparent 82%);
+  mask: radial-gradient(circle, transparent 42%, #000 46%, #000 78%, transparent 82%);
+  animation: spin-slow 120s linear infinite;
+  opacity: 0.75;
+}
+@media (max-width: 767px) { .sun { inset-inline-end: -14%; opacity: 0.6; } }
 @keyframes caret-blink {
   0%, 49.99% { opacity: 1; }
   50%, 100%  { opacity: 0; }
@@ -244,16 +277,23 @@ body.is-locked { overflow: hidden; }
 
 .hero__role {
   margin-top: var(--space-6);
-  font-size: var(--step-h3);
-  color: var(--fg-soft);
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 22ch;
 }
 .hero__role b { font-weight: 700; color: var(--ink); }
 
-/* yellow highlighter behind a word */
+/* A pill behind the words, not a band across them — the old gradient
+   sat at mid-height and read as a redaction bar. */
 .mark {
-  background: linear-gradient(to bottom, transparent 58%, var(--sun) 58%, var(--sun) 94%, transparent 94%);
-  padding-inline: 2px;
-  border-radius: 3px;
+  padding: 0.1em 0.45em;
+  background: var(--sun);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .reveal { opacity: 0; transform: translateY(10px); }
@@ -264,28 +304,41 @@ body.is-locked { overflow: hidden; }
 }
 
 .linkrow { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+/* Sticker treatment: a solid fill, a 2px plum border and a hard
+   offset shadow. Pure value contrast, which is the only thing that
+   reads strongly against a light sky. */
 .linkbtn {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-6);
   text-decoration: none;
   font-size: var(--step-meta);
   font-weight: 600;
-  color: var(--fg);
-  border: 1.5px solid var(--rule);
+  color: var(--ink);
+  background: var(--cream);
+  border: 2px solid var(--ink);
   border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
   transition: background var(--dur-fast) var(--ease),
-              border-color var(--dur-fast) var(--ease),
-              color var(--dur-fast) var(--ease),
-              transform var(--dur-fast) var(--ease-bounce);
+              transform var(--dur-fast) var(--ease-bounce),
+              box-shadow var(--dur-fast) var(--ease);
 }
 .linkbtn:hover {
   background: var(--sun);
-  border-color: var(--sun);
-  color: var(--ink);
-  transform: translateY(-2px) rotate(-1deg);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
 }
+.linkbtn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+/* on the night half the plum border would vanish, so flip it */
+.ground-dark .linkbtn {
+  color: var(--ink);
+  background: var(--cream);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 color-mix(in oklab, var(--sun) 90%, transparent);
+}
+.ground-dark .linkbtn:hover { background: var(--sun); box-shadow: 5px 5px 0 var(--cream); }
 .linkrow--lg .linkbtn { padding: var(--space-4) var(--space-6); font-size: 1rem; }
 .icon { width: 1.05em; height: 1.05em; flex: none; }
 
@@ -293,10 +346,10 @@ body.is-locked { overflow: hidden; }
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  margin-top: var(--space-16);
+  margin-top: var(--space-12);
   font-family: var(--font-hand);
-  font-size: 1.25rem;
-  color: var(--fg-muted);
+  font-size: 1.3rem;
+  color: var(--fg-soft);
 }
 .scrollcue svg { width: 12px; height: 20px; animation: cue 2.4s var(--ease) infinite; }
 @keyframes cue {
@@ -339,6 +392,25 @@ body.is-locked { overflow: hidden; }
 .about { display: grid; gap: var(--space-12); }
 .about__text { max-width: var(--measure); display: grid; gap: var(--space-4); color: var(--fg-soft); }
 .about__text strong { color: var(--fg); font-weight: 700; }
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+.facts li {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--step-meta);
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.facts li:nth-child(2) { background: var(--blush); }
+.facts li:nth-child(3) { background: var(--sun); }
 
 .about__side { display: grid; gap: var(--space-6); align-content: start; }
 .edu {

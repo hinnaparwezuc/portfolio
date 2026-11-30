@@ -59,6 +59,7 @@
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#game">Game</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -69,7 +70,11 @@
   <!-- ===== BAND 1 — Hero. 0%, --sky-100 ===== -->
   <section class="band band--hero ground-light" id="top">
     <div class="wrap">
-      <svg class="doodle doodle--blush doodle--sway" style="inset-block-start:1%; inset-inline-end:0; width:clamp(104px, 14vw, 168px)" aria-hidden="true" focusable="false"><use href="#d-tulip"/></svg>
+      <div class="sun" aria-hidden="true">
+        <span class="sun__rays"></span>
+        <span class="sun__disc"></span>
+      </div>
+      <svg class="doodle doodle--blush doodle--sway" style="inset-block-start:2%; inset-inline-end:1%; width:clamp(104px, 13vw, 156px)" aria-hidden="true" focusable="false"><use href="#d-tulip"/></svg>
       <svg class="doodle doodle--blush doodle--sway2 doodle--hide-sm" style="inset-block-start:42%; inset-inline-end:5%; width:112px" aria-hidden="true" focusable="false"><use href="#d-daisy"/></svg>
       <svg class="doodle doodle--sun doodle--sway doodle--hide-sm" style="inset-block-start:68%; inset-inline-end:22%; width:98px" aria-hidden="true" focusable="false"><use href="#d-sprig"/></svg>
       <svg class="doodle doodle--sun" style="inset-block-start:11%; inset-inline-start:-4rem; width:88px" aria-hidden="true" focusable="false"><use href="#d-cluster"/></svg>
@@ -125,6 +130,11 @@
       <div class="about">
         <div class="about__text">
           <p>Darwin T. Turner Scholar at the University of Cincinnati, graduating May 2027 with a B.S. in Computer Science. Experienced in software engineering, AI, and data analytics through roles at Siemens and Fischer Homes, working with Python, SQL, cloud technologies, and AI applications.</p>
+          <ul class="facts">
+            <li>Cincinnati, OH</li>
+            <li>Graduating May 2027</li>
+            <li>Currently at Siemens</li>
+          </ul>
         </div>
 
         <div class="about__side">
@@ -254,15 +264,24 @@
         </ul>
       </div>
 
-      <div id="gameMount"></div>
-
       <p class="allrepos">
         <a href="https://github.com/hinnaparwezuc?tab=repositories" target="_blank" rel="noopener noreferrer">See all repositories on GitHub &rarr;</a>
       </p>
     </div>
   </section>
 
-  <!-- ===== BAND 6 — Contact. 90%, --night-950 ===== -->
+  <!-- ===== BAND 6 — Mini game ===== -->
+  <section class="band ground-dark" id="game" aria-labelledby="game-h">
+    <div class="wrap">
+      <svg class="doodle doodle--cream doodle--sway doodle--hide-sm" style="inset-block-start:8%; inset-inline-end:-3.5rem; width:104px" aria-hidden="true" focusable="false"><use href="#d-sprig"/></svg>
+      <svg class="doodle doodle--sun" style="inset-block-start:52%; inset-inline-start:-4rem; width:68px" aria-hidden="true" focusable="false"><use href="#d-cluster"/></svg>
+      <h2 class="section-h" id="game-h">Mini game</h2>
+      <p class="section-lede">shoot the asteroids before they reach you &mdash; your best score is saved</p>
+      <div id="gameMount"></div>
+    </div>
+  </section>
+
+  <!-- ===== BAND 7 — Contact. 90%, --night-950 ===== -->
   <section class="band ground-dark" id="contact" aria-labelledby="contact-h">
     <div class="wrap wrap--narrow">
       <svg class="doodle doodle--cream doodle--sway doodle--hide-sm" style="inset-block-start:0; inset-inline-start:-9rem; width:120px" aria-hidden="true" focusable="false"><use href="#d-tulip"/></svg>
