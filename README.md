@@ -3,9 +3,7 @@
 
 My personal portfolio site, showcasing the AI, software, and data projects I build.
 
-🔗 **Live site:** [portfolio-hinna1.vercel.app](https://portfolio-hinna1.vercel.app)
-
-![Portfolio screenshot](assets/screenshot.png)
+**Live site:** [portfolio-hinna1.vercel.app](https://portfolio-hinna1.vercel.app)
 
 ---
 
