@@ -5,14 +5,21 @@
     "orgUrl": "https://www.siemens.com",
     "location": "Mason, OH",
     "start": "2026-08",
-    "end": null,
+    "end": "2026-12",
     "bullets": [
-      "Design and ship AI agents and LLM integrations in Python — prompt architectures, tool and function-call integrations, and REST APIs across 30 agents deployed to Siemens' internal catalog.",
-      "Automated testing and evaluation across 6 applications with a 25-case harness, running 150+ validation runs that caught unreliable outputs before production.",
-      "Consolidated three customer service dashboards into one Hydra KPI dashboard spanning Power BI and Tableau, tracking Net Revenue Retention, Renewal Rate and NPS by country, partner and quarter.",
-      "Partner with engineers, product owners and business stakeholders across 4 countries to gather requirements, demo prototypes and onboard non-technical users."
+      "Implemented a deterministic Python scoring algorithm with LLM-generated explanations to detect cross-team AI overlap, identifying 11 overlaps across 1,854 use-case pairs and driving consolidation into 3 shared components.",
+      "Streamlined customer health monitoring by unifying three Tableau and Power BI reports into a searchable AI-powered interface, enabling proactive churn risk identification across 360+ partners and 5,600+ customers.",
+      "Developed a grounded SiemensGPT research agent, reducing hours of manual research to an average of 30 minutes per report across 50 countries."
     ],
-    "stack": ["Python", "LLM APIs", "REST APIs", "Power BI", "Tableau"]
+    "stack": [
+      "Python",
+      "LLM APIs",
+      "AI Agents",
+      "AI Guardrails",
+      "Power BI",
+      "Tableau",
+      "Data Analytics"
+    ]
   },
   {
     "role": "R&D Software Engineer Co-Op",
@@ -22,11 +29,19 @@
     "start": "2026-01",
     "end": "2026-05",
     "bullets": [
-      "Built a Python pipeline transforming XMI source models into machine-readable ontologies, making the toolchain usable across platforms.",
-      "Constructed and validated RDF/Turtle knowledge graphs for 3 SysML models in GraphDB, testing via SPARQL whether MBSE models could support autonomous reasoning — then presented evidence the approach was not viable, redirecting the project.",
-      "Authored automated test coverage and technical documentation for an internal Microsoft Teams AI agent built on Google ADK, now deployed company-wide."
+      "Authored Python scripts to convert SysML v2 models into RDF/OWL, enabling formal semantic reasoning over engineering models.",
+      "Designed and executed 25 test cases using Google's Agent Development Kit (ADK) for an internal Microsoft Teams AI agent before its global rollout.",
+      "Evaluated RDF/OWL knowledge graphs using GraphDB and SPARQL to assess machine reasoning capabilities over model-based systems engineering data."
     ],
-    "stack": ["Python", "RDF/Turtle", "GraphDB", "SPARQL", "SysML", "Google ADK"]
+    "stack": [
+      "Python",
+      "SysML v2",
+      "RDF/OWL",
+      "GraphDB",
+      "SPARQL",
+      "Knowledge Graphs",
+      "Google ADK"
+    ]
   },
   {
     "role": "Data Analyst Co-Op",
@@ -36,11 +51,21 @@
     "start": "2025-01",
     "end": "2025-12",
     "bullets": [
-      "Engineered and maintained SQL-based ETL pipelines on Microsoft Azure and Fabric using a bronze/silver/gold schema, orchestrating ingestion, transformation and loading of multi-source data into modeled tables.",
-      "Optimized SQL Server queries and stored procedures through execution plan analysis, cutting runtimes from 2–3 minutes to under 30 seconds.",
-      "Delivered 5+ Tableau and Power BI dashboards and 60+ SSRS reports tracking operational KPIs across 10 divisions, with scheduled, monitored refreshes."
+      "Engineered SQL-based ETL pipelines using Azure and Microsoft Fabric medallion architecture, transforming multi-source data through bronze, silver and gold layers for business reporting.",
+      "Delivered 5+ Tableau and Power BI dashboards and 60+ SSRS reports across 10 divisions, supporting operational analytics and business decision-making.",
+      "Optimized SQL query runtime from 7 minutes to under 30 seconds, achieving a 93% reduction in execution time.",
+      "Translated stakeholder requirements into technical data specifications and reporting solutions through Agile sprints, presenting insights across business teams."
     ],
-    "stack": ["SQL", "Azure", "Fabric", "SQL Server", "Tableau", "Power BI", "SSRS"]
+    "stack": [
+      "SQL",
+      "Microsoft Azure",
+      "Microsoft Fabric",
+      "ETL",
+      "SQL Server",
+      "Tableau",
+      "Power BI",
+      "SSRS"
+    ]
   },
   {
     "role": "Software Engineer Intern",
@@ -50,9 +75,18 @@
     "start": "2024-07",
     "end": "2024-12",
     "bullets": [
-      "Developed JavaScript backend services on AWS using Lambda, S3 and EC2, implementing serverless request handling and object storage workflows running in production.",
-      "Migrated production functionality between languages, extended existing codebases and wrote unit tests that caught regressions across the full development cycle in an Agile environment."
+      "Engineered Python backend services using REST APIs and Meta Conversions API (CAPI), migrating browser-side tracking to server-side infrastructure to recover lost events.",
+      "Established CI/CD pipelines for Docker-based AWS deployments, enabling consistent and reproducible software releases.",
+      "Built event-driven data processing workflows using AWS Lambda and S3 to automate and streamline backend operations."
     ],
-    "stack": ["JavaScript", "AWS Lambda", "S3", "EC2", "Agile"]
+    "stack": [
+      "Python",
+      "REST APIs",
+      "Meta CAPI",
+      "AWS Lambda",
+      "Amazon S3",
+      "Docker",
+      "CI/CD"
+    ]
   }
 ]
