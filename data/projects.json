@@ -32,9 +32,10 @@
 
   "_comment_pinned": "Display order for the first stars. Matches either the repo slug or the renamed title below.",
   "pinned": [
-    "ReFrame",
-    "Agent FSM Guardrails",
     "Visual Similarity Search",
+    "Agent FSM Guardrails",
+    "RAG Chatbox",
+    "ReFrame",
     "Messenger App",
     "Mini Facebook Application"
   ],
@@ -44,23 +45,32 @@
     "Senior-Design": {
       "title": "ReFrame",
       "language": "Python",
-      "description": "A University of Cincinnati co-op reflection portal. I lead a three-person team as lead developer, owning the full FastAPI backend over PostgreSQL with role-based access control that scopes records to students, advisors and supervisors. I defined the API contracts and authorization rules, and integrated an LLM that suggests depth-based follow-up questions without its ratings touching grading.",
+      "description": "A University of Cincinnati co-op reflection portal under development by a five-person team, where I serve as Backend Developer and Lead Developer. I own the FastAPI backend architecture over PostgreSQL, including role-based access control for students, advisors and supervisors, API contracts, authorization rules, and AI-assisted adaptive follow-up questions designed to support student reflection without influencing academic grading.",
       "tags": ["FastAPI", "Python", "PostgreSQL", "React", "LLM"]
     },
     "Agent-FSM-Guardrails": {
       "title": "Agent FSM Guardrails",
-      "description": "Deterministic finite-state-machine guardrails for validating and constraining LLM agent workflows — the agent can only move along transitions the machine allows, so invalid tool calls and off-script behaviour are caught by construction rather than by prompt instructions.",
-      "tags": ["Python", "LLM agents", "State machines", "Validation"]
+      "language": "Python",
+      "description": "A configurable finite-state-machine framework for AI agent reliability. Enforces deterministic workflow transitions, state-based tool permissions, guarded tool execution and attempt limits, with structured audit logging and automated tests.",
+      "tags": ["Python", "LLM Agents", "State Machines", "Guardrails", "pytest", "GitHub Actions"]
     },
     "Visual-Similarity-Search": {
       "title": "Visual Similarity Search",
-      "description": "Search photos just by describing them. Built on CLIP embeddings with a Hierarchical Navigable Small World (HNSW) index written from scratch — layered graph construction and heap-based traversal — running 2.4× faster than exact search at 99.9% recall. Ships with a web app, a REST API, Docker and 96 tests.",
-      "tags": ["Python", "CLIP", "HNSW", "FAISS", "FastAPI", "Docker"]
+      "language": "Python",
+      "description": "Semantic image search powered by CLIP embeddings and a Hierarchical Navigable Small World (HNSW) index implemented from scratch using layered graph construction and heap-based traversal. Reported benchmarks on 7,390 images achieve 99.9% recall@10 and 2.4× faster index lookups than exact NumPy search. Includes a Streamlit web app, FastAPI REST API, Docker and 101 documented automated tests.",
+      "tags": ["Python", "CLIP", "HNSW", "FAISS", "FastAPI", "Streamlit", "Docker", "pytest"]
+    },
+    "RAG-Chatbox": {
+      "title": "RAG Chatbox",
+      "language": "Python",
+      "description": "A full-stack, locally hosted retrieval-augmented generation application that answers questions from uploaded documents with source citations. Uses semantic retrieval with ChromaDB, local LLM inference through Ollama, persistent conversations with SQLite, and a React interface backed by FastAPI.",
+      "tags": ["Python", "FastAPI", "React", "TypeScript", "ChromaDB", "Ollama", "SQLite", "RAG"]
     },
     "mini-facebook": {
       "title": "Mini Facebook Application",
-      "description": "A secure full-stack social networking application in PHP and MySQL, built with a team. Session-based authentication, full CRUD on posts and comments, role-based access control separating what members and administrators can reach, and a user administration panel.",
-      "tags": ["PHP", "MySQL", "Authentication", "RBAC"]
+      "language": "PHP",
+      "description": "A full-stack social networking application developed using PHP and MySQL. Implements session-based authentication, CRUD operations for posts and comments, role-based access control for members and administrators, and a user administration panel.",
+      "tags": ["PHP", "MySQL", "Authentication", "RBAC", "CRUD", "Full Stack"]
     },
     "uc-se-sm26-team09.github.io": {
       "title": "Messenger App",
@@ -74,34 +84,41 @@
   "fallback": [
     {
       "title": "ReFrame",
-      "description": "A University of Cincinnati co-op reflection portal. Lead developer on a three-person team, owning a FastAPI backend over PostgreSQL with role-based access control, plus an LLM that suggests depth-based follow-up questions.",
+      "description": "A University of Cincinnati co-op reflection portal under development by a five-person team. As Backend Developer and Lead Developer, I oversee backend architecture, FastAPI development, API contracts, role-based access control and AI-assisted adaptive reflection.",
       "url": "https://github.com/hinnaparwezuc/Senior-Design",
       "language": "Python",
-      "tags": ["FastAPI", "PostgreSQL", "React", "LLM"],
+      "tags": ["FastAPI", "Python", "PostgreSQL", "React", "LLM"],
       "updated": "2026-11-29"
     },
     {
       "title": "Agent FSM Guardrails",
-      "description": "Deterministic finite-state-machine guardrails for validating and constraining LLM agent workflows.",
+      "description": "A configurable finite-state-machine framework for AI agent reliability, with deterministic workflow validation, state-based tool permissions, guarded tool execution, attempt limits and structured audit logging.",
       "url": "https://github.com/hinnaparwezuc/Agent-FSM-Guardrails",
       "language": "Python",
-      "tags": ["Python", "LLM agents", "State machines"],
+      "tags": ["Python", "LLM Agents", "State Machines", "Guardrails", "pytest", "GitHub Actions"],
       "updated": "2026-09-16"
     },
     {
       "title": "Visual Similarity Search",
-      "description": "CLIP embeddings with a from-scratch HNSW index: 2.4× faster than exact search at 99.9% recall. Web app, REST API, Docker and 96 tests included.",
+      "description": "Semantic image search using CLIP embeddings and a from-scratch HNSW index. Reported benchmarks achieve 99.9% recall@10 and 2.4× faster index lookups than exact NumPy search on 7,390 images. Includes a web application, REST API, Docker and 101 documented automated tests.",
       "url": "https://github.com/hinnaparwezuc/Visual-Similarity-Search",
       "language": "Python",
-      "tags": ["Python", "CLIP", "HNSW", "FAISS", "Docker"],
+      "tags": ["Python", "CLIP", "HNSW", "FAISS", "FastAPI", "Streamlit", "Docker", "pytest"],
       "updated": "2026-10-28"
     },
     {
+      "title": "RAG Chatbox",
+      "description": "A full-stack, locally hosted RAG application with semantic document retrieval, source citations and persistent conversations using FastAPI, React, ChromaDB, SQLite and Ollama.",
+      "url": "https://github.com/hinnaparwezuc/RAG-Chatbox",
+      "language": "Python",
+      "tags": ["Python", "FastAPI", "React", "TypeScript", "ChromaDB", "Ollama", "SQLite", "RAG"]
+    },
+    {
       "title": "Mini Facebook Application",
-      "description": "A secure full-stack social networking application in PHP and MySQL: authentication, CRUD posts and comments, role-based access control and user administration.",
+      "description": "A full-stack social networking application built with PHP and MySQL, featuring session-based authentication, CRUD operations, role-based access control and user administration.",
       "url": "https://github.com/Mini-Facebook-Application/mini-facebook",
       "language": "PHP",
-      "tags": ["PHP", "MySQL", "Authentication", "RBAC"],
+      "tags": ["PHP", "MySQL", "Authentication", "RBAC", "CRUD", "Full Stack"],
       "updated": "2026-09-16"
     }
   ]
